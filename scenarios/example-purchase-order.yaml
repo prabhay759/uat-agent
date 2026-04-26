@@ -1,0 +1,33 @@
+id: po-create-001
+name: Create Purchase Order
+description: Verify a user can create a new Purchase Order with all required fields
+tags:
+  - purchase-orders
+  - smoke
+steps:
+  - action: Navigate to the Purchase Orders section from the main menu
+  - action: Click the "Create New" or "+" button to open the creation form
+  - action: Fill in the Vendor field with "Acme Corp"
+  - action: Fill in the Amount field with "5000"
+  - action: Select the Department as "Finance"
+  - action: Add a description "Test PO created by UAT agent"
+  - action: Click the Submit or Save button
+    expect: A success message is shown and the new PO appears in the list with status "Pending Approval"
+
+---
+
+id: po-approve-001
+name: Approve a Purchase Order
+description: Verify an approver can approve a pending Purchase Order
+tags:
+  - purchase-orders
+  - approval
+dependsOn: po-create-001
+steps:
+  - action: Navigate to the Purchase Orders list
+  - action: Find the most recently created PO with status "Pending Approval"
+  - action: Click on it to open the detail view
+  - action: Click the "Approve" button
+    expect: A confirmation dialog appears
+  - action: Confirm the approval in the dialog
+    expect: Status changes to "Approved" and an approval timestamp is visible
